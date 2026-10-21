@@ -65,7 +65,8 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("gammastep -l " .. local_settings.latlong)
 
     -- Sets the cursor to what I think is good
-    hl.exec_cmd("hyprctl setcursor Nordzy-catppuccin-mocha-rosewater 24")
+    -- hl.exec_cmd("hyprctl setcursor Nordzy-catppuccin-mocha-rosewater 24")
+    -- Actually, nevermind, let's just use the default cursor because why not?
 end)
 
 
