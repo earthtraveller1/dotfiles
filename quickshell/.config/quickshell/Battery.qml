@@ -54,7 +54,7 @@ Item {
 
             anchors.centerIn: parent
 
-            text: 100 * batteryPill.getBattery().percentage
+            text: `${Math.round(batteryPill.getBattery().percentage * 100)}`
         }
 
         layer.enabled: true
@@ -79,7 +79,7 @@ Item {
         visible: false
 
         implicitWidth: 160
-        implicitHeight: 40
+        implicitHeight: 80
 
         anchor {
             window: toplevelBar
@@ -90,13 +90,20 @@ Item {
         }
 
         Rectangle {
-            anchors.fill: parent
             id: batteryDetailsInterior
             // anchors.fill: parent
             radius: 10
             color: CatppuccinMocha.green
 
+            anchors.centerIn: parent
+
+            width: childrenRect.width + 20
+            height: childrenRect.height + 20
+
             Text {
+                x: 10
+                y: 10
+
                 function formatTime(timeNumber: real): string {
                     if (timeNumber > 3600) {
                         return `${Math.round(timeNumber / 3600)} hours`
@@ -107,9 +114,19 @@ Item {
                     }
                 }
 
+                id: timesLeftLabel
                 text: `${formatTime(batteryPill.getBattery().timeToEmpty)} left`
                 font.family: "0xProto Nerd Font"
-                anchors.centerIn: parent
+            }
+
+            Text {
+                anchors {
+                    top: timesLeftLabel.bottom
+                    left: timesLeftLabel.left
+                }
+
+                text: `Rate: ${batteryPill.getBattery().changeRate.toFixed(1)} W`
+                font.family: "0xProto Nerd Font"
             }
         }
     }
