@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
 
 import Quickshell.Services.UPower
+import Quickshell.Io
 import Quickshell
 
 Item {
@@ -120,12 +121,43 @@ Item {
             }
 
             Text {
+                id: drainText
                 anchors {
                     top: timesLeftLabel.bottom
                     left: timesLeftLabel.left
                 }
 
-                text: `Rate: ${batteryPill.getBattery().changeRate.toFixed(1)} W`
+                property real currentNow
+                property real voltageNow
+
+                FileView {
+                    id: currentFile
+                    path: "/sys/class/power_supply/BAT1/current_now"
+                    onLoaded: {
+                        drainText.currentNow = parseInt(text())
+                    } 
+                }
+
+                FileView {
+                    id: voltageFile
+                    path: "/sys/class/power_supply/BAT1/voltage_now"
+                    onLoaded: {
+                        drainText.voltageNow = parseInt(text())
+                    } 
+                }
+
+                Timer {
+                    running: true
+                    repeat: true
+                    interval: 500
+                    onTriggered: {
+                        currentFile.reload()
+                        voltageFile.reload()
+                    }
+                }
+
+                // text: `Rate: ${batteryPill.getBattery().changeRate.toFixed(1)} W`
+                text: `Rate: ${(( currentNow * voltageNow ) / Math.pow(10, 12)).toFixed(2)} W`
                 font.family: "0xProto Nerd Font"
             }
         }
