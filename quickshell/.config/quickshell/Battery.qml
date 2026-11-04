@@ -12,7 +12,7 @@ Item {
     Rectangle {
         id: batteryMask
         anchors.fill: parent
-        radius: width / 2
+        radius: 3
         visible: false
     }
 
@@ -33,8 +33,7 @@ Item {
             id: tankBackground
             anchors.fill: parent
             color: CatppuccinMocha.surface2
-            radius: 5
-
+            radius: 3
         } 
 
         Rectangle {
@@ -46,6 +45,8 @@ Item {
         }
 
         Text {
+            id: percentText
+            visible: false
             color: CatppuccinMocha.crust
             font {
                 family: "0xProto Nerd Font"
@@ -67,6 +68,7 @@ Item {
     Button {
         anchors.fill: parent
         onClicked: {
+            percentText.visible = !percentText.visible
             batteryDetails.visible = !batteryDetails.visible
         }
         background: Rectangle {
