@@ -149,7 +149,7 @@ Item {
                 Timer {
                     running: true
                     repeat: true
-                    interval: 500
+                    interval: 1000
                     onTriggered: {
                         currentFile.reload()
                         voltageFile.reload()
