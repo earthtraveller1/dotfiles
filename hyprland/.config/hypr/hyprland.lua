@@ -131,14 +131,14 @@ hl.config({
         inactive_opacity = 1.0,
 
         shadow = {
-            enabled      = false,
+            enabled      = true,
             range        = 4,
             render_power = 3,
-            color        = catppuccin_mocha.maroon,
+            color        = catppuccin_mocha.lavender,
         },
 
         blur = {
-            enabled   = false,
+            enabled   = true,
             size      = 5,
             passes    = 1,
             vibrancy  = 0.1696,
