@@ -305,6 +305,9 @@ hl.bind(mainMod .. " + SHIFT + Space", hl.dsp.exec_cmd(cli_menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + W", hl.dsp.layout("togglesplit"))    -- dwindle only
 
+-- Execute voxtype
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("voxtype record toggle"))
+
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
