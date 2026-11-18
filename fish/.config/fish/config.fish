@@ -28,3 +28,9 @@ set --export OBSIDIAN_VAULT_PATH "$HOME/Documents/obsidian-vault"
 
 # opencode
 fish_add_path $HOME/.opencode/bin
+
+# easyeffects: workaround for upstream crash bug wwmm/easyeffects#5456
+# (SIGSEGV when the window opens directly on the Output/Input plugins page
+# with a restored chain; Qt 6.12 + easyeffects 8.3.2). Start without the
+# window, open it from the tray. Remove once fixed upstream.
+alias easyeffects="easyeffects --hide-window"
