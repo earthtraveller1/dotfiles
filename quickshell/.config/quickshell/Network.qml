@@ -26,6 +26,10 @@ Rectangle {
         return nets.find(n => n.connected || n.state == ConnectionState.Connected);
     }
 
+    readonly property var signalStrength: {
+        Math.round(activeWifi.signalStrength * 100)
+    }
+
     Text {
         id: networkText
         anchors {
@@ -39,7 +43,7 @@ Rectangle {
     states: [
         State {
             name: "CONNECTED"
-            PropertyChanges { networkText.text: `Connected :D (${activeWifi.signalStrength * 100}%)` }
+            PropertyChanges { networkText.text: `Connected :D (${signalStrength}%)` }
             PropertyChanges { networkPill.color: CatppuccinMocha.blue }
         },
         State {
