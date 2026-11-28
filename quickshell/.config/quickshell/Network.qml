@@ -5,7 +5,7 @@ import QtQuick
 Rectangle {
     id: networkPill
     radius: width / 2;
-    width: 150
+    width: 200
     height: 20
     state: (function() {
         if (Networking.connectivity == Networking.Full) {
@@ -14,6 +14,17 @@ Rectangle {
             return "DISCONNECTED"
         }
     })()
+
+    readonly property var wifiDevice: {
+        const list = Networking.devices?.values ?? [];
+        return list.find(d => d.type == DeviceType.Wifi) ?? null;
+    }
+
+    readonly property var activeWifi: {
+        if (!wifiDevice) return null;
+        const nets = wifiDevice.networks?.values ?? [];
+        return nets.find(n => n.connected || n.state == ConnectionState.Connected);
+    }
 
     Text {
         id: networkText
@@ -28,7 +39,7 @@ Rectangle {
     states: [
         State {
             name: "CONNECTED"
-            PropertyChanges { networkText.text: "Connected :D" }
+            PropertyChanges { networkText.text: `Connected :D (${activeWifi.signalStrength * 100}%)` }
             PropertyChanges { networkPill.color: CatppuccinMocha.blue }
         },
         State {
