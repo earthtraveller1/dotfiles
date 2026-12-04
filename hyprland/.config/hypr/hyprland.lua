@@ -34,8 +34,8 @@ hl.monitor({
     mode     = "preferred",
     position = "auto",
     scale    = local_settings.scale,
+    bitdepth = 10
 })
-
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -46,7 +46,6 @@ local terminal    = "kitty"
 local fileManager = "pcmanfm"
 local menu        = "wofi --show drun"
 local cli_menu = "wofi --show run"
-
 
 -------------------
 ---- AUTOSTART ----
@@ -120,6 +119,10 @@ hl.config({
         allow_tearing = false,
 
         layout = "dwindle",
+    },
+
+    render = {
+        cm_auto_hdr = false
     },
 
     decoration = {
