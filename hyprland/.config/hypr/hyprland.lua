@@ -37,6 +37,14 @@ hl.monitor({
     bitdepth = 10
 })
 
+hl.monitor({
+    output = "DP-1",
+    mode = "preferred",
+    position = "0x0",
+    scale = 1,
+    bitdepth = 10
+})
+
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
@@ -268,12 +276,8 @@ hl.config({
             scroll_factor = 0.2,
         },
 
+        accel_profile = "flat"
     },
-})
-
-hl.device({
-    name = "logitech-usb-receiver-mouse",
-    accel_profile = "flat",
 })
 
 hl.gesture({
