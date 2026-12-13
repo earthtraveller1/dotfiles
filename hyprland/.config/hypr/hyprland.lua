@@ -276,7 +276,6 @@ hl.config({
             scroll_factor = 0.2,
         },
 
-        accel_profile = "flat"
     },
 })
 
@@ -289,8 +288,8 @@ hl.gesture({
 -- Example per-device config
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
 hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
+    name        = "logitech-usb-optical-mouse",
+    accel_profile = "flat"
 })
 
 
